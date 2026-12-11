@@ -111,6 +111,25 @@ Then open **http://localhost:3000** in your browser.
 
 ---
 
+## Deploying to Vercel
+
+This repository includes `vercel.json` and `api/index.js` configured for full-stack Vercel deployment (Vite SPA output from `client/dist` + Express Serverless Function for `/api/*`):
+
+1. In the Vercel Dashboard, click **Add New → Project** and import `https://github.com/deveshmokhariya/FreqLabs`.
+2. Leave **Root Directory** as `./`.
+3. If Vercel auto-selects **Application Preset: Services** (because it sees both `client/` and the root Express app), change **Application Preset** to **Other** so Vercel uses `vercel.json` directly.
+4. Expand **Environment Variables** and add:
+   - `MONGO_URI`
+   - `JWT_SECRET`
+   - `IMAGEKIT_PRIVATE_KEY`
+5. Click **Deploy**. `vercel.json` installs both root and `client` dependencies (`--include=dev` so `vite` and Tailwind v4 plugins are available), builds `client/dist`, routes `/api/*` requests to `api/index.js`, and serves SPA routes from `index.html`.
+
+> **Notes for Vercel:**
+> - Vercel Serverless Functions enforce a **4.5 MB** request body limit on `POST /api/music/upload` (whereas self-hosting via `npm start` allows up to 50 MB).
+> - Ensure your MongoDB Atlas **Network Access** allows connections from Vercel (`0.0.0.0/0` or configured access rules).
+
+---
+
 ## Keyboard Shortcuts
 
 Once signed in (when not typing inside an input field):
@@ -169,7 +188,10 @@ All API routes are prefixed with `/api`. Authentication uses `httpOnly` JWT cook
 
 ```text
 FreqLabs/
-├── server.js                  # Entry point: loads .env, connects MongoDB, starts Express on port 3000
+├── api/
+│   └── index.js               # Vercel serverless entrypoint exporting Express app
+├── server.js                  # Local entry point: loads .env, connects MongoDB, starts Express
+├── vercel.json                # Vercel install, build, outputDirectory (client/dist), and rewrites
 ├── package.json               # Backend dependencies & workspace scripts
 ├── .env.example               # Template for required environment variables
 ├── .gitignore                 # Excludes node_modules, client/dist, .env, logs, and OS files

@@ -3,11 +3,15 @@ const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 
 
-const COOKIE_OPTIONS = {
-    httpOnly: true,
-    sameSite: "lax",
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-};
+function getCookieOptions(req) {
+    const isHttps = Boolean(req.secure || req.headers["x-forwarded-proto"] === "https");
+    return {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: isHttps,
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+    };
+}
 
 async function registerUser(req, res) {
     try {
@@ -43,7 +47,7 @@ async function registerUser(req, res) {
 
         const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
-        res.cookie("token", token, COOKIE_OPTIONS);
+        res.cookie("token", token, getCookieOptions(req));
 
         res.status(201).json({
             message: "User registered successfully",
@@ -97,7 +101,7 @@ async function loginUser(req, res) {
 
         const token = jwt.sign({ id: user._id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "7d" });
 
-        res.cookie("token", token, COOKIE_OPTIONS);
+        res.cookie("token", token, getCookieOptions(req));
 
         res.status(200).json({
             message: "User logged in successfully",
@@ -116,7 +120,8 @@ async function loginUser(req, res) {
 }
 
 async function logoutUser(req, res) {
-    res.clearCookie("token", { httpOnly: true, sameSite: "lax" });
+    const { maxAge: _maxAge, ...clearOpts } = getCookieOptions(req);
+    res.clearCookie("token", clearOpts);
 
     res.status(200).json({
         message: "User logged out successfully"

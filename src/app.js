@@ -2,12 +2,14 @@ const express = require('express');
 const path = require('path');
 const fs = require('fs');
 const cookieParser = require('cookie-parser');
+const connectDB = require('./db/db');
 const authRoutes = require('./routes/auth.routes');
 const musicRoutes = require('./routes/music.routes');
 const playlistRoutes = require('./routes/playlist.routes');
 
 
 const app = express();
+app.set('trust proxy', 1);
 
 // CORS middleware with credentials support for Vite dev server
 app.use((req, res, next) => {
@@ -29,6 +31,16 @@ app.use(cookieParser());
 
 app.get('/api/health', (req, res) => {
     res.status(200).json({ status: 'ok', service: 'freqlabs-api' });
+});
+
+app.use('/api', async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (err) {
+        console.error('Database connection error:', err);
+        res.status(500).json({ message: 'Database connection failed' });
+    }
 });
 
 app.use('/api/auth', authRoutes);
