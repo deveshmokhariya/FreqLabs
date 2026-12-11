@@ -1,8 +1,17 @@
 # FreqLabs — Music Streaming & Artist Audio Studio
 
+**Live App:** [https://freq-labs.vercel.app/](https://freq-labs.vercel.app/)
+
 FreqLabs is a full-stack music streaming platform and creator audio studio built with **React**, **Vite**, **Tailwind CSS v4**, **Three.js**, **Express 5**, **MongoDB (Mongoose)**, and **ImageKit**.
 
 It provides role-based accounts for **Listeners** and **Artists**, a real-time Web Audio API equalizer and frequency spectrum visualizer, a cursor- and audio-reactive Three.js WebGL shader backdrop, playlist management with `.m3u` export, and an Artist Studio for uploading tracks and organizing albums.
+
+---
+
+## Project Link
+
+- **Live Deployment:** [https://freq-labs.vercel.app/](https://freq-labs.vercel.app/)
+- **GitHub Repository:** [https://github.com/deveshmokhariya/FreqLabs](https://github.com/deveshmokhariya/FreqLabs)
 
 ---
 

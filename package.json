@@ -1,7 +1,12 @@
 {
   "name": "freqlabs",
   "version": "1.0.0",
-  "description": "",
+  "description": "FreqLabs — Full-stack music streaming platform and artist audio studio",
+  "homepage": "https://freq-labs.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deveshmokhariya/FreqLabs.git"
+  },
   "main": "server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
